@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#031327">
+  <title>Новогодний прогноз для бизнеса на 2027 год — Асмарт</title>
+  <meta name="description" content="Выберите цель для бизнеса и получите новогодний прогноз на 2027 год с советом от веб-студии «Асмарт».">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="winter.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="heading.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="gift" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="4.5" rx="1.4"/><path d="M4 13v7q0 1.5 1.5 1.5h13Q20 21.5 20 20v-7M12 8v13M12 8C12 5 10 2 7.5 2a3 3 0 0 0 0 6H12c0-3 2-6 4.5-6a3 3 0 0 1 0 6H12"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.45" fill="currentColor"/></symbol>
+  <symbol id="flake" viewBox="0 0 24 24"><path id="axis" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3"/><use href="#axis" transform="rotate(60 12 12)"/><use href="#axis" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="tap" viewBox="0 0 24 24"><path d="M14.7 8.6a5.6 5.6 0 1 0-8.6 3.2M12 14V7.5a1.65 1.65 0 0 0-3.3 0v9l-2.6-2a1.65 1.65 0 0 0-2.3 2.3l4 4.2q1 1.1 3 1.1H16q4 0 4-4v-4.8q0-1.6-1.5-2l-6.5-1.2"/></symbol>
+</svg>
+<div class="page">
+  <header>
+    <a class="brand" href="https://asmart-group.ru/" aria-label="Асмарт — главная страница"><img src="asmart.svg" width="154" height="32" alt="Асмарт"></a>
+    <button class="about" type="button" aria-haspopup="dialog">О студии</button>
+    <div class="tools">
+      <button class="snow" aria-label="Снег" role="switch" aria-checked="true" title="Включить или выключить снег"><svg class="icon"><use href="#flake"/></svg><span>Снег</span><i></i></button>
+      <a class="visit" href="https://asmart-group.ru/"><svg class="icon"><use href="#globe"/></svg>На сайт «Асмарт»</a>
+    </div>
+  </header>
+  <main>
+    <div class="scene">
+      <div class="picture">
+        <img src="winter.webp" alt="Снежный шар с украшенной ёлкой и подарками" width="1672" height="941" fetchpriority="high">
+        <canvas id="swirl"></canvas>
+        <button class="shake" type="button"><span><svg class="icon"><use href="#tap"/></svg>Встряхнуть шар</span></button>
+      </div>
+    </div>
+    <canvas id="snowfall" aria-hidden="true"></canvas>
+    <div class="content">
+      <section id="initial">
+        <h1><span data-decrypt>Новогодний</span><br><span data-decrypt>прогноз</span> <span class="year"><span class="sr">2027</span>
+        <svg viewBox="0 0 228 100" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 41C18 23 43 7 49 18C57 32 22 65 6 81C19 77 40 73 51 74M86 17C73 23 58 51 59 69C61 97 91 67 99 40C108 10 95 8 83 21M114 38C125 19 148 7 152 18C158 32 126 62 108 80Q137 72 153 74M169 23C188 16 201 15 221 14C199 35 181 62 171 86"/>
+        </svg></span></h1>
+        <p class="lead">Выберите цель для бизнеса и&nbsp;узнайте,<br class="wide"> что ждёт вас в&nbsp;новом году.</p>
+        <form novalidate>
+          <div class="selector">
+            <label class="sr" id="goal-label" for="goal">Цель бизнеса на 2027 год</label>
+            <svg class="icon aim"><use href="#target"/></svg>
+            <select id="goal" required aria-describedby="error">
+              <option value="" selected disabled>Моя цель на 2027 год</option>
+              <option value="leads">Привлечь новых клиентов</option>
+              <option value="sales">Увеличить продажи</option>
+              <option value="launch">Запустить новый продукт</option>
+              <option value="brand">Сделать бренд узнаваемым</option>
+              <option value="loyalty">Вернуть клиентов</option>
+            </select>
+            <svg class="icon chevron" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg>
+          </div>
+          <p id="error" role="alert" hidden>Сначала выберите цель бизнеса.</p>
+          <button class="primary" type="submit"><svg class="icon"><use href="#gift"/></svg>Получить прогноз</button>
+        </form>
+      </section>
+      <section id="result" hidden aria-live="polite">
+        <p class="kicker"><svg class="icon"><use href="#flake"/></svg>Ваш прогноз на 2027 год</p>
+        <h2 tabindex="-1"></h2>
+        <p class="prediction"></p>
+        <p class="advice"></p>
+        <a class="primary" href="https://asmart-group.ru/"><svg class="icon"><use href="#globe"/></svg>Перейти на сайт «Асмарт»</a>
+        <button type="button" class="again">Выбрать другую цель</button>
+      </section>
+    </div>
+  </main>
+  <button type="button" class="about-mobile" aria-haspopup="dialog">О студии «Асмарт»</button>
+</div>
+<dialog aria-labelledby="about-title">
+  <button class="close" type="button" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <img src="asmart.svg" width="134" height="28" alt="Асмарт">
+  <h2 id="about-title">О студии</h2>
+  <p>«Асмарт» — веб-студия из Омска. Создаём сайты, интернет-магазины и&nbsp;мобильные приложения для компаний по&nbsp;всей России. Помогаем с&nbsp;продвижением и&nbsp;технической поддержкой.</p>
+  <p>Среди наших проектов — сайт для промоакции бренда «Омичка» и&nbsp;корпоративный сайт для фабрики мороженого «Айс-Групп».</p>
+  <a class="primary" href="https://asmart-group.ru/">Перейти на сайт «Асмарт»</a>
+</dialog>
+</body>
+</html>
