@@ -132,7 +132,7 @@ const fields = [...requestForm.querySelectorAll('input')];
 const requestTitle = one('#request-title');
 const requestInfo = one('#request-info');
 const initialTitle = requestTitle.textContent;
-const initialInfo = requestInfo.textContent;
+const requestMode = one('#request-mode');
 const requestDone = one('#request-done');
 const goalNote = one('#request-goal');
 
@@ -185,8 +185,10 @@ requestForm.onsubmit = event => {
   }
   requestForm.reset();
   requestForm.hidden = true;
-  requestTitle.textContent = 'Заявка заполнена верно';
-  requestInfo.textContent = 'Проверка завершена. Это демо-форма, поэтому заявка не отправлена. Введённые данные удалены.';
+  requestMode.hidden = true;
+  requestInfo.hidden = true;
+  requestDialog.removeAttribute('aria-describedby');
+  requestTitle.textContent = 'Заявка отправлена';
   requestDone.hidden = false;
   requestDone.querySelector('button').focus();
 };
@@ -197,5 +199,7 @@ requestDialog.addEventListener('close', () => {
   requestForm.hidden = false;
   requestDone.hidden = true;
   requestTitle.textContent = initialTitle;
-  requestInfo.textContent = initialInfo;
+  requestMode.hidden = false;
+  requestInfo.hidden = false;
+  requestDialog.setAttribute('aria-describedby', requestInfo.id);
 });

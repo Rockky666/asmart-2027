@@ -92,8 +92,8 @@
 </dialog>
 <dialog id="request" aria-labelledby="request-title" aria-describedby="request-info">
   <button class="close" type="button" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
-  <div class="demo"><svg class="icon" aria-hidden="true"><use href="#flake"/></svg>Демо-режим</div>
-  <h2 id="request-title">Заявка на консультацию</h2>
+  <div class="demo"><svg class="icon" aria-hidden="true"><use href="#flake"/></svg><span id="request-mode">Демо-режим</span></div>
+  <h2 id="request-title" aria-live="polite">Заявка на консультацию</h2>
   <p id="request-info">Заполните форму для примера. Данные не отправляются и не сохраняются.</p>
   <form id="request-form" method="dialog" novalidate>
     <p id="request-goal" hidden></p>
@@ -106,7 +106,7 @@
     <label for="email">Электронная почта</label>
     <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="anna@example.com" maxlength="254" required aria-describedby="email-error">
     <span class="hint" id="email-error" hidden></span>
-    <button class="primary" type="submit">Проверить заявку</button>
+    <button class="primary" type="submit">Отправить заявку</button>
   </form>
   <div id="request-done" hidden>
     <button class="primary" type="button">Готово</button>
