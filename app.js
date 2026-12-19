@@ -125,14 +125,13 @@ modal.onclick=e=>{
   if(e.target===modal && (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom))modal.close();
 };
 
-// Demo only. Check inputs in memory and discard them on completion or close.
+// Check inputs in memory and discard them on completion or close.
 const requestDialog = one('#request');
 const requestForm = one('#request-form');
 const fields = [...requestForm.querySelectorAll('input')];
 const requestTitle = one('#request-title');
 const requestInfo = one('#request-info');
 const initialTitle = requestTitle.textContent;
-const requestMode = one('#request-mode');
 const requestDone = one('#request-done');
 const goalNote = one('#request-goal');
 
@@ -185,7 +184,6 @@ requestForm.onsubmit = event => {
   }
   requestForm.reset();
   requestForm.hidden = true;
-  requestMode.hidden = true;
   requestInfo.hidden = true;
   requestDialog.removeAttribute('aria-describedby');
   requestTitle.textContent = 'Заявка отправлена';
@@ -199,7 +197,6 @@ requestDialog.addEventListener('close', () => {
   requestForm.hidden = false;
   requestDone.hidden = true;
   requestTitle.textContent = initialTitle;
-  requestMode.hidden = false;
   requestInfo.hidden = false;
   requestDialog.setAttribute('aria-describedby', requestInfo.id);
 });

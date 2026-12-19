@@ -91,10 +91,12 @@
   <a class="primary" href="https://asmart-group.ru/">Перейти на сайт «Асмарт»</a>
 </dialog>
 <dialog id="request" aria-labelledby="request-title" aria-describedby="request-info">
-  <button class="close" type="button" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
-  <div class="demo"><svg class="icon" aria-hidden="true"><use href="#flake"/></svg><span id="request-mode">Демо-режим</span></div>
-  <h2 id="request-title" aria-live="polite">Заявка на консультацию</h2>
-  <p id="request-info">Заполните форму для примера. Данные не отправляются и не сохраняются.</p>
+  <div class="request-heading">
+    <svg class="icon" aria-hidden="true"><use href="#flake"/></svg>
+    <h2 id="request-title" aria-live="polite">Заявка на консультацию</h2>
+    <button class="close" type="button" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  </div>
+  <p id="request-info">Контактные данные остаются в браузере и не передаются студии.</p>
   <form id="request-form" method="dialog" novalidate>
     <p id="request-goal" hidden></p>
     <label for="visitor">Имя</label>
