@@ -92,7 +92,7 @@ goal.onchange=()=>{
   goal.removeAttribute('aria-invalid');
   one('#error').hidden=true;
 };
-one('form').onsubmit=event=>{
+one('#initial form').onsubmit=event=>{
   event.preventDefault();
   if(!goal.value){
     goal.setAttribute('aria-invalid','true');
@@ -110,7 +110,7 @@ one('form').onsubmit=event=>{
   one('#result').hidden=false;
   one('#result h2').focus({preventScroll:true});
   shake();
-  if(one('#result').getBoundingClientRect().bottom > innerHeight)one('#result').scrollIntoView({block:'end'});
+  if(one('.actions').getBoundingClientRect().bottom > innerHeight)one('.actions').scrollIntoView({block:'end'});
 };
 one('.again').onclick=()=>{
   one('#result').hidden=true;
@@ -118,9 +118,84 @@ one('.again').onclick=()=>{
   goal.focus({preventScroll:true});
 };
 const modal=one('dialog');
-document.querySelectorAll('[aria-haspopup=dialog]').forEach(button=>button.onclick=()=>modal.showModal());
+document.querySelectorAll('.about, .about-mobile').forEach(button=>button.onclick=()=>modal.showModal());
 one('.close').onclick=()=>modal.close();
 modal.onclick=e=>{
   const box=modal.getBoundingClientRect();
   if(e.target===modal && (e.clientX<box.left || e.clientX>box.right || e.clientY<box.top || e.clientY>box.bottom))modal.close();
 };
+
+// Demo only. Check inputs in memory and discard them on completion or close.
+const requestDialog = one('#request');
+const requestForm = one('#request-form');
+const fields = [...requestForm.querySelectorAll('input')];
+const requestTitle = one('#request-title');
+const requestInfo = one('#request-info');
+const initialTitle = requestTitle.textContent;
+const initialInfo = requestInfo.textContent;
+const requestDone = one('#request-done');
+const goalNote = one('#request-goal');
+
+function fieldError(input) {
+  const value = input.value.trim();
+  if (input.id === 'visitor') {
+    if (!value) return 'Введите имя.';
+    if (!/^\p{L}[\p{L}\p{M}]*(?:[ ’‘\u0027-]+\p{L}[\p{L}\p{M}]*)*$/u.test(value))
+      return 'Укажите имя без цифр и лишних символов.';
+  } else if (input.id === 'phone') {
+    if (!value) return 'Введите номер телефона.';
+    const digits = value.replace(/\D/g,'');
+    if (!/^\+?[\d\s()-]+$/.test(value) || !/^(?:[^()]*|[^()]*\(\d{1,5}\)[^()]*)$/.test(value)
+        || digits.length < 10 || digits.length > 15 || /^(\d)\1+$/.test(digits)
+        || (value.startsWith('+7') && digits.length !== 11))
+      return 'Проверьте номер. Например, +7 (999) 123-45-67.';
+  } else {
+    if (!value) return 'Введите электронную почту.';
+    if (input.validity.typeMismatch || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(value)
+        || value.includes('..') || value.startsWith('.') || value.includes('.@'))
+      return 'Проверьте адрес. Например, anna@example.com.';
+  }
+  return '';
+}
+function setError(input, message) {
+  const hint = one('#' + input.id + '-error');
+  hint.textContent = message;
+  hint.hidden = !message;
+  if (message) input.setAttribute('aria-invalid','true');
+  else input.removeAttribute('aria-invalid');
+}
+fields.forEach(input => input.addEventListener('input', () => {
+  if (input.hasAttribute('aria-invalid')) setError(input, fieldError(input));
+}));
+one('.apply').onclick = () => {
+  goalNote.hidden = !goal.value;
+  goalNote.textContent = goal.value ? 'Цель — ' + goal.selectedOptions[0].textContent.toLowerCase() : '';
+  requestDialog.showModal();
+  requestDialog.scrollTop = 0;
+  fields[0].focus({preventScroll:true});
+};
+requestForm.onsubmit = event => {
+  event.preventDefault();
+  fields.forEach(input => setError(input,fieldError(input)));
+  const invalid = fields.find(input => input.hasAttribute('aria-invalid'));
+  if (invalid) {
+    invalid.focus();
+    invalid.scrollIntoView({block:'nearest'});
+    return;
+  }
+  requestForm.reset();
+  requestForm.hidden = true;
+  requestTitle.textContent = 'Заявка заполнена верно';
+  requestInfo.textContent = 'Проверка завершена. Это демо-форма, поэтому заявка не отправлена. Введённые данные удалены.';
+  requestDone.hidden = false;
+  requestDone.querySelector('button').focus();
+};
+one('#request .close').onclick = one('#request-done button').onclick = () => requestDialog.close();
+requestDialog.addEventListener('close', () => {
+  requestForm.reset();
+  fields.forEach(input => setError(input,''));
+  requestForm.hidden = false;
+  requestDone.hidden = true;
+  requestTitle.textContent = initialTitle;
+  requestInfo.textContent = initialInfo;
+});

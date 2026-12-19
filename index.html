@@ -70,8 +70,14 @@
         <p class="prediction"></p>
         <p class="advice"></p>
         <a class="primary" href="https://asmart-group.ru/"><svg class="icon"><use href="#globe"/></svg>Перейти на сайт «Асмарт»</a>
-        <button type="button" class="again">Выбрать другую цель</button>
       </section>
+      <div class="actions">
+        <button type="button" class="apply" aria-haspopup="dialog" aria-controls="request">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6.2a1.6 1.6 0 0 0 2 0L21 6"/></svg>
+          Оставить заявку
+        </button>
+        <button type="button" class="again">Выбрать другую цель</button>
+      </div>
     </div>
   </main>
   <button type="button" class="about-mobile" aria-haspopup="dialog">О студии «Асмарт»</button>
@@ -83,6 +89,28 @@
   <p>«Асмарт» — веб-студия из Омска. Создаём сайты, интернет-магазины и&nbsp;мобильные приложения для компаний по&nbsp;всей России. Помогаем с&nbsp;продвижением и&nbsp;технической поддержкой.</p>
   <p>Среди наших проектов — сайт для промоакции бренда «Омичка» и&nbsp;корпоративный сайт для фабрики мороженого «Айс-Групп».</p>
   <a class="primary" href="https://asmart-group.ru/">Перейти на сайт «Асмарт»</a>
+</dialog>
+<dialog id="request" aria-labelledby="request-title" aria-describedby="request-info">
+  <button class="close" type="button" aria-label="Закрыть"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  <div class="demo"><svg class="icon" aria-hidden="true"><use href="#flake"/></svg>Демо-режим</div>
+  <h2 id="request-title">Заявка на консультацию</h2>
+  <p id="request-info">Заполните форму для примера. Данные не отправляются и не сохраняются.</p>
+  <form id="request-form" method="dialog" novalidate>
+    <p id="request-goal" hidden></p>
+    <label for="visitor">Имя</label>
+    <input id="visitor" type="text" autocomplete="given-name" placeholder="Анна" maxlength="80" required aria-describedby="visitor-error">
+    <span class="hint" id="visitor-error" hidden></span>
+    <label for="phone">Телефон</label>
+    <input id="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 (999) 123-45-67" maxlength="28" required aria-describedby="phone-error">
+    <span class="hint" id="phone-error" hidden></span>
+    <label for="email">Электронная почта</label>
+    <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="anna@example.com" maxlength="254" required aria-describedby="email-error">
+    <span class="hint" id="email-error" hidden></span>
+    <button class="primary" type="submit">Проверить заявку</button>
+  </form>
+  <div id="request-done" hidden>
+    <button class="primary" type="button">Готово</button>
+  </div>
 </dialog>
 </body>
 </html>
